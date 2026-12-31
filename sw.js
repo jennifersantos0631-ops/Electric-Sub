@@ -1,0 +1,4 @@
+const CACHE='submeter-v4';const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)))});
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith((async()=>{try{const fresh=await fetch(e.request,{cache:'no-store'});if(fresh.ok){const c=await caches.open(CACHE);c.put(e.request,fresh.clone())}return fresh}catch(err){const cached=await caches.match(e.request);if(cached)return cached;throw err}})())});

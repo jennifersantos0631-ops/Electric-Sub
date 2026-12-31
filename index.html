@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ef7d28"><title>SUBMETER</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--orange:#ef7d28;--orange2:#ff9b4a;--cream:#fff8f0;--ink:#302820;--muted:#8b8178;--line:#f0e5da;--green:#23845a;--red:#c74b3c}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:86px}
+header{background:linear-gradient(135deg,var(--orange),var(--orange2));color:white;padding:22px 18px 25px;border-radius:0 0 26px 26px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;font-size:23px;letter-spacing:1px}.tag{font-size:11px;opacity:.92}.monthline{margin-top:19px;display:flex;align-items:center;justify-content:space-between;gap:10px}.monthline h2{margin:0;font-size:20px}
+main{max-width:760px;margin:auto;padding:15px}.section-title{font-size:17px;font-weight:800;margin:18px 2px 10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:white;border:1px solid #f3e9df;border-radius:17px;padding:15px;box-shadow:0 4px 14px #57310d08;min-width:0}.metric small{color:var(--muted);display:block;font-size:12px}.metric strong{display:block;font-size:21px;margin-top:6px;overflow-wrap:anywhere}.metric.wide{grid-column:1/-1}.metric .sub{font-size:11px;color:var(--muted);margin-top:4px}
+input,select,textarea{width:100%;border:1px solid #e9ded3;border-radius:11px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink);min-width:0}textarea{min-height:75px;resize:vertical}label{display:block;font-size:12px;color:#756b62;margin:10px 0 5px;font-weight:650}
+button{border:0;border-radius:11px;padding:11px 14px;font:700 13px system-ui;cursor:pointer}.primary{background:var(--orange);color:white}.soft{background:#fff0e3;color:#a94f0e}.plain{background:#f6f1ec;color:#5f554c}.danger{background:#fff0ef;color:var(--red)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted);font-size:12px}.consumer{margin-bottom:10px}.consumer h3{margin:0;font-size:16px}.pill{font-size:10px;font-weight:800;padding:5px 8px;border-radius:20px;background:#f1eee9;color:#74695f;white-space:nowrap}.paid{background:#e7f6ee;color:var(--green)}.partial{background:#fff2dd;color:#a66310}.unpaid{background:#ffedeb;color:var(--red)}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #00000008}nav button{background:transparent;color:#887d73;padding:7px 5px;flex:1;font-size:11px}nav button.active{color:var(--orange)}nav b{display:block;font-size:18px;margin-bottom:2px}
+.view{display:none}.view.active{display:block}.empty{text-align:center;padding:26px 10px;color:var(--muted)}.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:#1f1712b8;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.dialog{background:white;border-radius:18px;width:min(560px,100%);max-height:90dvh;overflow:auto;padding:18px}.dialog h2{font-size:18px;margin:0 0 12px}.photo-dialog{width:min(700px,100%);padding:10px}.photo-top{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 10px}.photo-stage{background:#171717;border-radius:12px;min-height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden}.photo-stage img{max-width:100%;max-height:75dvh;object-fit:contain}.close{background:#f3eee9;border-radius:50%;width:36px;height:36px;padding:0;font-size:20px}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}.recordline{display:grid;grid-template-columns:1fr 1fr;gap:8px}.recordline div{background:#fff8f2;border-radius:10px;padding:9px}.recordline small{display:block;color:var(--muted);font-size:10px}.recordline b{font-size:14px}.historyitem{padding:12px 0;border-bottom:1px solid var(--line)}.filehint{font-size:11px;color:var(--muted);margin-top:5px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.metric.wide{grid-column:auto}.metric:last-child{grid-column:span 2}}
+</style></head>
+<body>
+<header><div class="top"><div><div class="brand">⚡ SUBMETER</div><div class="tag">ELECTRICITY BILLING & MONITORING</div></div><div style="font-size:28px">⌂</div></div>
+<div class="monthline"><div><div class="tag">MONTHLY OVERVIEW</div><h2 id="headMonth">December 2026</h2></div><input id="monthPick" type="month" style="width:155px;background:#ffffffed"></div></header>
+<main>
+<section id="home" class="view active">
+<div class="section-title">Billing Summary</div><div class="grid">
+<div class="card metric"><small>Actual Meralco Bill</small><strong id="mBill">₱0.00</strong></div>
+<div class="card metric"><small>Total Submeter Bills</small><strong id="cBills">₱0.00</strong></div>
+<div class="card metric"><small>Total Consumption</small><strong id="cKwh">0 kWh</strong></div>
+<div class="card metric"><small>Meralco Rate / kWh</small><strong id="mRate">₱0.00</strong></div>
+<div class="card metric"><small>Difference</small><strong id="diff">₱0.00</strong><div class="sub">Actual bill minus consumer bills</div></div>
+<div class="card metric"><small>Main Meter Balance</small><strong id="ownerBal">₱0.00</strong><div class="sub" id="ownerStatus">No owner payment yet</div></div>
+<div class="card metric wide"><small>Previous Unpaid Consumer Balances</small><strong id="oldDue">₱0.00</strong><div class="sub">Outstanding from earlier months</div></div>
+</div>
+<div class="section-title">Monthly Meralco Details</div><div class="card">
+<label>Actual Meralco Bill (₱)</label><input id="meralcoInput" type="number" min="0" step=".01" placeholder="Enter actual bill">
+<label>Total Meralco kWh</label><input id="meralcoKwh" type="number" min="0" step=".01" placeholder="Enter total kWh">
+<label>Meralco Rate per kWh (₱)</label><input id="meralcoRate" type="number" min="0" step=".01" placeholder="Enter rate">
+<button class="primary" onclick="saveMonth()">Save Monthly Details</button>
+</div>
+<div class="section-title">Consumers</div><div id="homeConsumers"></div>
+</section>
+<section id="consumers" class="view">
+<div class="row"><div class="section-title">Consumer List</div><button class="primary" onclick="newConsumer()">＋ Add Consumer</button></div>
+<div id="consumerList"></div>
+</section>
+<section id="owner" class="view">
+<div class="section-title">Owner / Main Meter</div><div class="card">
+<div class="row"><b>Current month balance</b><strong id="ownerDetail">₱0.00</strong></div><div class="muted" id="ownerBreak"></div>
+<label>Owner payment amount (₱)</label><input id="ownerPay" type="number" min="0" step=".01" placeholder="Enter payment">
+<label>Payment note (optional)</label><input id="ownerNote" placeholder="e.g. Meralco payment">
+<button class="primary" onclick="addOwnerPayment()">Record Owner Payment</button>
+<hr><b>Owner payment history</b><div id="ownerPayments"></div>
+</div></section>
+<section id="history" class="view"><div class="section-title">Billing History</div><div class="card"><label>Select month</label><input type="month" id="historyMonth"><div id="historyContent"></div></div></section>
+<section id="settings" class="view"><div class="section-title">Settings & Backup</div><div class="card"><b>Data Backup</b><p class="muted">I-save ang backup para may kopya ka ng consumer records at billing history.</p><div class="actions"><button class="primary" onclick="exportData()">Export Backup</button><button class="soft" onclick="document.getElementById('importFile').click()">Import Backup</button></div><input id="importFile" class="hidden" type="file" accept="application/json" onchange="importData(event)"><hr><b>Storage</b><p class="muted">Ang data ay naka-save sa browser/device na ito. Hindi pa ito automatic na nagsi-sync sa ibang device.</p><button class="danger" onclick="clearData()">Clear all app data</button></div></section>
+</main>
+<nav><button class="active" data-tab="home" onclick="tab('home',this)"><b>⌂</b>Home</button><button data-tab="consumers" onclick="tab('consumers',this)"><b>♙</b>Consumers</button><button data-tab="owner" onclick="tab('owner',this)"><b>₱</b>Owner</button><button data-tab="history" onclick="tab('history',this)"><b>▤</b>History</button><button data-tab="settings" onclick="tab('settings',this)"><b>⚙</b>Settings</button></nav>
+<div class="modal" id="editModal"><div class="dialog"><div class="row"><h2 id="editTitle">Consumer</h2><button class="close" onclick="closeModal('editModal')">×</button></div><div id="editBody"></div></div></div>
+<div class="modal" id="photoModal"><div class="dialog photo-dialog"><div class="photo-top"><b>Meter Photo</b><button class="close" onclick="closeModal('photoModal')">×</button></div><div class="photo-stage"><img id="previewImage" alt="Meter reading photo"></div></div></div>
+<div class="modal" id="statementModal"><div class="dialog"><div class="row"><h2>Billing Statement</h2><button class="close" onclick="closeModal('statementModal')">×</button></div><div class="muted">Preview ng statement na puwedeng i-save o i-share sa Messenger.</div><div style="margin-top:12px;overflow:auto;background:#f7f2ed;border-radius:12px;padding:8px;text-align:center"><canvas id="statementCanvas" style="width:100%;height:auto;max-width:520px;background:white;border-radius:8px"></canvas></div><div class="actions"><button class="soft" onclick="saveStatementImage()">Save Image</button><button class="primary" onclick="shareStatementImage()">Share Statement</button></div><div class="filehint">Sa Android, piliin ang Messenger sa share menu kung available.</div></div></div>
+<script>
+const $=id=>document.getElementById(id), money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2}), num=v=>Math.max(0,Number(v)||0);
+const today=new Date(), monthKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'), currentMonth=monthKey(today);
+let db=JSON.parse(localStorage.getItem('submeterDB')||'null')||{consumers:[],months:{},ownerPayments:{}};
+let selectedMonth=currentMonth, editingId=null;
+function save(){try{localStorage.setItem('submeterDB',JSON.stringify(db));render();return true}catch(err){alert('Hindi naisave ang lahat ng data. Maaaring puno na ang browser storage. I-export muna ang backup at gumamit ng mas maliit na meter photo.');return false}}
+function monthLabel(k){if(!k)return '';let [y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('en-US',{month:'long',year:'numeric'})}
+function monthData(k){return db.months[k]||(db.months[k]={meralco:0,kwh:0,rate:0})}
+function rec(c,k,create=true){if(!c.records)c.records={};if(c.records[k])return c.records[k];if(!create)return null;
+ let [y,m]=k.split('-').map(Number), prevDate=new Date(y,m-2,1), prevKey=monthKey(prevDate), old=c.records[prevKey];
+ let prev=old?num(old.curr):num(c.initial||0), rate=old?num(old.rate):num(c.rate);
+ return c.records[k]={prev,curr:prev,rate,used:0,bill:0,notes:'',photo:'',payments:[]};
+}
+function calc(r){r.used=Math.max(0,num(r.curr)-num(r.prev));r.bill=r.used*num(r.rate);if(!Array.isArray(r.payments))r.payments=[]}
+function paid(r){return r.payments.reduce((s,p)=>s+num(p.amount),0)}
+function status(r){let due=Math.max(0,num(r.bill)-paid(r));return due<=.009?'FULLY PAID':paid(r)>0?'PARTIALLY PAID':'UNPAID'}
+function due(r){return Math.max(0,num(r.bill)-paid(r))}
+function total(k){let sum=0,kwh=0;db.consumers.forEach(c=>{let r=rec(c,k);calc(r);sum+=r.bill;kwh+=r.used});return {sum,kwh}}
+function olderDue(k){let s=0;db.consumers.forEach(c=>Object.keys(c.records||{}).forEach(m=>{if(m<k)s+=due(c.records[m])}));return s}
+function ownerDue(k){let md=monthData(k),cons=total(k).sum;return Math.max(0,num(md.meralco)-cons-(db.ownerPayments[k]||[]).reduce((s,p)=>s+num(p.amount),0))}
+function saveMonth(){let m=monthData(selectedMonth);m.meralco=num($('meralcoInput').value);m.kwh=num($('meralcoKwh').value);m.rate=num($('meralcoRate').value);save();alert('Monthly Meralco details saved.')}
+function tab(name,btn){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$(name).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');render()}
+function newConsumer(){editingId=null;showConsumerForm()}
+function showConsumerForm(id=null){editingId=id;let c=id?db.consumers.find(x=>x.id===id):{name:'',rate:0,initial:0};$('editTitle').textContent=id?'Edit Consumer':'Add Consumer';
+$('editBody').innerHTML=`<label>Consumer name</label><input id="fName" value="${esc(c.name)}" placeholder="Full name"><label>Rate per kWh (₱)</label><input id="fRate" type="number" min="0" step=".01" value="${num(c.rate)}"><label>Starting / previous reading (kWh)</label><input id="fPrev" type="number" min="0" step=".01" value="${num(c.initial)}"><div class="actions"><button class="primary" onclick="saveConsumer()">Save Consumer</button>${id?'<button class="danger" onclick="deleteConsumer()">Delete</button>':''}</div>`;
+$('editModal').classList.add('show')}
+function saveConsumer(){let name=$('fName').value.trim();if(!name){alert('Please enter consumer name.');return}let rate=num($('fRate').value),initial=num($('fPrev').value);
+ if(editingId){let c=db.consumers.find(x=>x.id===editingId);c.name=name;c.rate=rate;c.initial=initial}else db.consumers.push({id:Date.now().toString(),name,rate,initial,records:{}});closeModal('editModal');save()}
+function deleteConsumer(){if(!confirm('Delete this consumer and all their records?'))return;db.consumers=db.consumers.filter(c=>c.id!==editingId);closeModal('editModal');save()}
+function consumerDetail(id){editingId=id;let c=db.consumers.find(x=>x.id===id),r=rec(c,selectedMonth);calc(r);$('editTitle').textContent=c.name;
+$('editBody').innerHTML=`<div class="muted">${monthLabel(selectedMonth)} billing record</div><label>Previous reading (kWh)</label><input id="rPrev" type="number" step=".01" value="${r.prev}"><label>Current reading (kWh)</label><input id="rCurr" type="number" step=".01" value="${r.curr}"><label>Rate used (₱/kWh)</label><input id="rRate" type="number" step=".01" value="${r.rate}"><label>Meter photo</label><input id="rPhoto" type="file" accept="image/*"><div class="filehint">Photo stays inside this app. Tap View to preview it without opening a new tab.</div><div class="actions">${r.photo?'<button class="soft" onclick="viewPhoto()">View</button>':''}<button class="plain" onclick="document.getElementById('rPhoto').click()">Upload / Change Photo</button></div><label>Notes</label><textarea id="rNotes">${esc(r.notes||'')}</textarea><div class="recordline"><div><small>Consumption</small><b id="liveUsed">${r.used} kWh</b></div><div><small>Billing amount</small><b id="liveBill">${money(r.bill)}</b></div><div><small>Paid</small><b>${money(paid(r))}</b></div><div><small>Remaining</small><b>${money(due(r))}</b></div></div><p><span class="pill ${status(r)==='FULLY PAID'?'paid':status(r)==='PARTIALLY PAID'?'partial':'unpaid'}">${status(r)}</span></p><label>Payment amount (₱)</label><input id="rPay" type="number" min="0" step=".01" placeholder="Enter payment"><div class="actions"><button class="soft" onclick="payConsumer('${id}')">Record Payment</button><button class="primary" onclick="saveRecord('${id}')">Save Monthly Record</button><button class="plain" onclick="openStatement('${id}')">Billing Statement</button></div><hr><b>Payment history</b><div>${r.payments.length?r.payments.map(p=>`<div class="historyitem">${money(p.amount)} <span class="muted">${esc(p.date||'')}</span> ${esc(p.note||'')}</div>`).join(''):'<div class="muted">No payments yet.</div>'}</div><hr><button class="plain" onclick="showConsumerForm('${id}')">Edit Consumer Details</button>`;
+$('editModal').classList.add('show');
+['rPrev','rCurr','rRate'].forEach(x=>$(x).addEventListener('input',()=>{let u=Math.max(0,num($('rCurr').value)-num($('rPrev').value)),b=u*num($('rRate').value);$('liveUsed').textContent=u+' kWh';$('liveBill').textContent=money(b)}));
+}
+function viewPhoto(){let f=db.consumers.find(c=>c.id===editingId);let r=f&&rec(f,selectedMonth,false);if(!r||!r.photo)return;$('previewImage').src=r.photo;$('photoModal').classList.add('show')}
+function saveRecord(id){let c=db.consumers.find(x=>x.id===id),r=rec(c,selectedMonth);r.prev=num($('rPrev').value);r.curr=num($('rCurr').value);r.rate=num($('rRate').value);r.notes=$('rNotes').value;calc(r);let file=$('rPhoto').files[0];if(file){if(!file.type.startsWith('image/')){alert('Pumili ng image file.');return}let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let scale=Math.min(1,1200/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);r.photo=canvas.toDataURL('image/jpeg',0.72);if(save())closeModal('editModal')};img.onerror=()=>alert('Hindi mabasa ang image.');img.src=reader.result};reader.readAsDataURL(file)}else{if(save())closeModal('editModal')}}
+function payConsumer(id){let c=db.consumers.find(x=>x.id===id),r=rec(c,selectedMonth);calc(r);let amount=num($('rPay').value);if(!amount){alert('Enter payment amount.');return}if(amount>due(r)+.009){alert('Payment is greater than the remaining balance.');return}r.payments.push({amount,date:new Date().toLocaleString(),note:''});save();consumerDetail(id)}
+function addOwnerPayment(){let amount=num($('ownerPay').value),bal=ownerDue(selectedMonth);if(!amount){alert('Enter payment amount.');return}if(amount>bal+.009){alert('Payment is greater than the remaining owner balance.');return}if(!db.ownerPayments[selectedMonth])db.ownerPayments[selectedMonth]=[];db.ownerPayments[selectedMonth].push({amount,date:new Date().toLocaleString(),note:$('ownerNote').value});$('ownerPay').value='';$('ownerNote').value='';save()}
+function render(){let md=monthData(selectedMonth),t=total(selectedMonth),od=ownerDue(selectedMonth);$('headMonth').textContent=monthLabel(selectedMonth);$('monthPick').value=selectedMonth;
+$('mBill').textContent=money(md.meralco);$('cBills').textContent=money(t.sum);$('cKwh').textContent=t.kwh.toLocaleString()+' kWh';$('mRate').textContent=money(md.rate);$('diff').textContent=money(md.meralco-t.sum);$('ownerBal').textContent=money(od);$('ownerStatus').textContent=od<=.009?'FULLY PAID':'Remaining owner balance';$('oldDue').textContent=money(olderDue(selectedMonth));
+$('meralcoInput').value=md.meralco||'';$('meralcoKwh').value=md.kwh||'';$('meralcoRate').value=md.rate||'';
+let cards=db.consumers.map(c=>{let r=rec(c,selectedMonth);calc(r);return `<div class="card consumer"><div class="row"><h3>${esc(c.name)}</h3><span class="pill ${status(r)==='FULLY PAID'?'paid':status(r)==='PARTIALLY PAID'?'partial':'unpaid'}">${status(r)}</span></div><div class="muted">${r.used} kWh × ${money(r.rate)} = <b>${money(r.bill)}</b></div><div class="muted">Paid ${money(paid(r))} · Balance ${money(due(r))}</div><div class="actions"><button class="soft" onclick="consumerDetail('${c.id}')">View Record</button><button class="plain" onclick="showConsumerForm('${c.id}')">Edit</button><button class="plain" onclick="openStatement('${c.id}')">Statement</button>${r.photo?'<button class="plain" onclick="quickPhoto(\''+c.id+'\')">View Photo</button>':''}</div></div>`}).join('');
+$('homeConsumers').innerHTML=cards||'<div class="card empty">Wala pang consumers. Pumunta sa Consumers para mag-add.</div>';$('consumerList').innerHTML=cards||'<div class="card empty">Wala pang consumers.</div>';
+$('ownerDetail').textContent=money(od);$('ownerBreak').textContent='Actual Meralco bill: '+money(md.meralco)+' · Consumer billings: '+money(t.sum);let ops=db.ownerPayments[selectedMonth]||[];$('ownerPayments').innerHTML=ops.length?ops.map(p=>`<div class="historyitem">${money(p.amount)} <span class="muted">${esc(p.date)}</span><div class="muted">${esc(p.note||'')}</div></div>`).join(''):'<div class="muted">No owner payments for this month.</div>';
+renderHistory()}
+
+let statementConsumerId=null;
+async function openStatement(id){
+ statementConsumerId=id;
+ const c=db.consumers.find(x=>x.id===id); if(!c)return;
+ const r=rec(c,selectedMonth,false); if(!r){alert('Walang billing record para sa buwang ito.');return}
+ calc(r); await drawStatement(c,r); $('statementModal').classList.add('show');
+}
+function drawStatement(c,r){
+ const canvas=$('statementCanvas'),ctx=canvas.getContext('2d');
+ const W=900, photoH=r.photo?330:0, H=900+photoH;
+ canvas.width=W;canvas.height=H;
+ ctx.fillStyle='#fff8f0';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#ef7d28';ctx.fillRect(0,0,W,150);
+ ctx.fillStyle='#fff';ctx.font='bold 54px system-ui';ctx.fillText('⚡ SUBMETER',48,70);
+ ctx.font='24px system-ui';ctx.fillText('ELECTRICITY BILLING & MONITORING',50,112);
+ ctx.fillStyle='#302820';ctx.font='bold 38px system-ui';ctx.fillText('BILLING STATEMENT',48,215);
+ ctx.font='28px system-ui';ctx.fillText(c.name,48,270);
+ ctx.font='23px system-ui';ctx.fillStyle='#756b62';ctx.fillText(monthLabel(selectedMonth),48,312);
+ const paidAmount=paid(r), balance=due(r), st=status(r);
+ const color=st==='FULLY PAID'?'#23845a':st==='PARTIALLY PAID'?'#a66310':'#c74b3c';
+ ctx.fillStyle=color;ctx.fillRect(650,235,205,58);ctx.fillStyle='#fff';ctx.font='bold 25px system-ui';ctx.fillText(st,670,273);
+ let y=380;
+ const rows=[['Current Reading',Number(r.curr).toLocaleString('en-PH')+' kWh'],['Previous Reading',Number(r.prev).toLocaleString('en-PH')+' kWh'],['Consumption',Number(r.used).toLocaleString('en-PH')+' kWh'],['Rate per kWh',money(r.rate)],['Total Billing',money(r.bill)],['Amount Paid',money(paidAmount)],['Remaining Balance',money(balance)]];
+ rows.forEach((row,i)=>{ctx.fillStyle=i===4?'#fff0e3':'#fff';ctx.fillRect(45,y-34,810,58);ctx.fillStyle='#756b62';ctx.font='25px system-ui';ctx.fillText(row[0],70,y+4);ctx.fillStyle='#302820';ctx.font='bold 27px system-ui';ctx.textAlign='right';ctx.fillText(row[1],825,y+4);ctx.textAlign='left';y+=66});
+ const latest=(r.payments||[]).length?(r.payments||[])[(r.payments||[]).length-1]:null;
+ ctx.fillStyle='#756b62';ctx.font='20px system-ui';
+ if(latest)ctx.fillText('Latest payment: '+(latest.date||''),50,y+2);
+ y+=40;
+ if(r.photo){
+  return new Promise(resolve=>{const im=new Image();im.onload=()=>{ctx.fillStyle='#302820';ctx.font='bold 26px system-ui';ctx.fillText('METER READING PHOTO',50,y+8);let maxW=800,maxH=photoH-55,scale=Math.min(maxW/im.width,maxH/im.height);let iw=im.width*scale,ih=im.height*scale;ctx.drawImage(im,(W-iw)/2,y+28,iw,ih);resolve()};im.onerror=()=>resolve();im.src=r.photo});
+ }else{ctx.fillStyle='#8b8178';ctx.font='20px system-ui';ctx.fillText('No meter photo uploaded for this billing record.',50,y+10);return Promise.resolve()}
+}
+function statementBlob(){return new Promise(resolve=>$('statementCanvas').toBlob(resolve,'image/png'))}
+function saveStatementImage(){
+ const c=db.consumers.find(x=>x.id===statementConsumerId);if(!c)return;
+ $('statementCanvas').toBlob(blob=>{if(!blob){alert('Hindi nagawa ang image.');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='SUBMETER-'+c.name.replace(/[^a-z0-9]+/gi,'-')+'-'+selectedMonth+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)},'image/png');
+}
+async function shareStatementImage(){
+ const c=db.consumers.find(x=>x.id===statementConsumerId);if(!c)return;
+ const blob=await statementBlob();if(!blob){alert('Hindi nagawa ang image.');return}
+ const file=new File([blob],'SUBMETER-'+c.name.replace(/[^a-z0-9]+/gi,'-')+'-'+selectedMonth+'.png',{type:'image/png'});
+ try{
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'SUBMETER Billing Statement',text:'Billing statement - '+c.name+' - '+monthLabel(selectedMonth)});}
+  else if(navigator.share){await navigator.share({title:'SUBMETER Billing Statement',text:'Billing statement for '+c.name+'. I-save ang statement image para ma-attach sa Messenger.'});saveStatementImage();}
+  else{saveStatementImage();alert('Na-save ang statement image. Maaari mo na itong i-attach sa Messenger.');}
+ }catch(err){if(err.name!=='AbortError')alert('Hindi ma-share ngayon. Subukan ang Save Image at i-attach ito sa Messenger.')}
+}
+function quickPhoto(id){editingId=id;let c=db.consumers.find(x=>x.id===id),r=rec(c,selectedMonth,false);if(r&&r.photo){$('previewImage').src=r.photo;$('photoModal').classList.add('show')}}
+function renderHistory(){let k=$('historyMonth').value||selectedMonth;$('historyContent').innerHTML=`<h3>${monthLabel(k)}</h3>`+db.consumers.map(c=>{let r=rec(c,k,false);if(!r)return '';calc(r);return `<div class="historyitem"><b>${esc(c.name)}</b><div class="muted">Previous ${r.prev} · Current ${r.curr} · Rate ${money(r.rate)}/kWh</div><div>${r.used} kWh · Billing ${money(r.bill)} · Paid ${money(paid(r))} · Balance ${money(due(r))}</div><span class="pill ${status(r)==='FULLY PAID'?'paid':status(r)==='PARTIALLY PAID'?'partial':'unpaid'}">${status(r)}</span></div>`}).join('')||'<p class="muted">No records for this month.</p>'; }
+function closeModal(id){$(id).classList.remove('show')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='submeter-backup-'+currentMonth+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let x=JSON.parse(rd.result);if(!x.consumers||!x.months)throw Error();db=x;save();alert('Backup imported.')}catch{alert('Invalid backup file.')}};rd.readAsText(f)}
+function clearData(){if(confirm('Sigurado ka bang buburahin ang lahat ng SUBMETER data sa device na ito?')){localStorage.removeItem('submeterDB');db={consumers:[],months:{},ownerPayments:{}};save()}}
+$('monthPick').value=selectedMonth;$('monthPick').addEventListener('change',e=>{selectedMonth=e.target.value||currentMonth;render()});$('historyMonth').value=selectedMonth;$('historyMonth').addEventListener('change',renderHistory);
+render();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
+</script></body></html>
